@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Kreativ Ta’lim Platformasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>🌈 InnoPedagog 👋</h1>
+  <p class="subtitle">Bilimlar Dunyosiga Xush Kelibsiz!</p>
+
+  <!-- 1-SAHIFA -->
+  <div id="home" class="page active">
+    <button class="section-btn red" onclick="openPage('lab')">
+      🧪 Vertual Labaratoriya
+    </button>
+
+    <button class="section-btn blue" onclick="openPage('creative')">
+      🎨 Kreativ 3D
+    </button>
+  </div>
+
+  <!-- VIRTUAL LAB -->
+  <div id="lab" class="page">
+    <h2>🧪 Vertual Labaratoriya</h2>
+
+    <button class="sub-btn green" onclick="openPage('nazariya-menu')">
+      📘 Nazariya
+    </button>
+
+    <button class="sub-btn blue" onclick="openPage('videolar')">
+      🎬 Videolar
+    </button>
+
+    <button class="sub-btn orange" onclick="openPage('rasmlar')">
+      🖼 Rasmlar
+    </button>
+
+    <button class="sub-btn purple" onclick="openPage('lab-materiallar')">
+      📄 Labaratoriya materiallari
+    </button>
+
+    <button class="back-btn" onclick="goHome()">← Orqaga</button>
+  </div>
+
+  <!-- KREATIV TARBIYACHI -->
+  <div id="creative" class="page">
+    <h2>🎨 Kreativ 3D</h2>
+    
+    <button class="sub-btn orange" onclick="openPage('metodlar')">
+      🧠 Metodlar
+    </button>
+
+    <button class="sub-btn purple" onclick="openPage('treninglar')">
+      🎭 Treninglar
+    </button>
+
+    <button class="sub-btn red" onclick="openPage('oyinlar')">
+      🎲 O‘yinlar
+    </button>
+
+    <button class="back-btn" onclick="goHome()">← Orqaga</button>
+  </div>
+
+  <!-- METODLAR -->
+  <div id="metodlar" class="page">
+    <h2>🧠 2-bo‘lim: METODLAR</h2>
+    <div id="metodlar-list" class="list-box"></div>
+    <button class="back-btn" onclick="openPage('creative')">← Orqaga</button>
+  </div>
+
+  <!-- TRENINGLAR -->
+  <div id="treninglar" class="page">
+    <h2>🎭 3-bo‘lim: TRENINGLAR</h2>
+    <div id="treninglar-list" class="list-box"></div>
+    <button class="back-btn" onclick="openPage('creative')">← Orqaga</button>
+  </div>
+
+  <!-- O‘YINLAR KATEGORIYA -->
+  <div id="oyinlar" class="page">
+    <h2>🎲 4-bo‘lim: O‘YINLAR</h2>
+    <div id="oyinlar-list" class="list-box"></div>
+    <button class="back-btn" onclick="openPage('creative')">← Orqaga</button>
+  </div>
+
+  <!-- O‘YIN NOMLARI -->
+  <div id="game-items" class="page">
+    <h2 id="game-category-title"></h2>
+    <div id="game-items-list" class="list-box"></div>
+    <button class="back-btn" onclick="openPage('oyinlar')">← Orqaga</button>
+  </div>
+
+  <!-- VIDEOLAR -->
+  <div id="videolar" class="page">
+    <h2>🎬 Videolar bo‘limi</h2>
+    <p class="subtitle">Kerakli video bo‘limini tanlang</p>
+
+    <div id="videolar-list" class="video-grid"></div>
+
+    <button class="back-btn" onclick="openPage('lab')">← Orqaga</button>
+  </div>
+
+  <!-- VIDEO DETAIL -->
+  <div id="video-detail" class="page">
+    <h2 id="video-detail-title"></h2>
+
+    <div class="video-box">
+      <video controls class="video-player" id="selected-video">
+        <source id="selected-video-source" src="" type="video/mp4">
+        Brauzeringiz video formatini qo‘llab-quvvatlamaydi.
+      </video>
+
+      <div class="video-summary" id="video-detail-summary"></div>
+    </div>
+
+    <button class="back-btn" onclick="openPage('videolar')">← Orqaga</button>
+  </div>
+
+  <!-- RASMLAR -->
+  <div id="rasmlar" class="page">
+    <h2>🖼 Rasmlar bo‘limi</h2>
+
+    <div class="image-box">
+      <h3>📷 InnoPedagog rasmi</h3>
+
+      <img src="images/rasm1.jpg" alt="InnoPedagog rasmi" class="main-image">
+    </div>
+
+    <button class="back-btn" onclick="openPage('lab')">← Orqaga</button>
+  </div>
+
+  <!-- LABARATORIYA MATERIALLARI -->
+  <div id="lab-materiallar" class="page">
+    <h2>📄 Labaratoriya materiallari</h2>
+
+    <div class="pdf-box">
+      <iframe
+        src="files/vertual-labaratoriya.pdf"
+        class="pdf-frame">
+      </iframe>
+    </div>
+
+    <button class="back-btn" onclick="openPage('lab')">← Orqaga</button>
+  </div>
+
+  <!-- NAZARIYA ICHKI BO‘LIMLARI -->
+  <div id="nazariya-menu" class="page">
+    <h2>📘 Nazariya bo‘limi</h2>
+
+    <button class="sub-btn green" onclick="openPdf('files/1-ilk-qadam.pdf', '1-bo‘lim: Ilk qadam davlat o‘quv dasturi')">
+      1️⃣ O‘zbekiston Respublikasi maktabgacha ta’lim tashkilotlari uchun “Ilk qadam” davlat o‘quv dasturining /uchinchi nashr/
+    </button>
+
+    <button class="sub-btn blue" onclick="openPdf('files/2-innovatsion-yondashuv.pdf', '2-bo‘lim: Innovatsion yondashuvlar')">
+      2️⃣ Maktabgacha yoshdagi bolalarni rivojlantirishda innovatsion yondashuvlar – o‘yinga asoslangan ta’lim Janubiy Koreya tajribasi
+    </button>
+
+
+    <button class="sub-btn red" onclick="openPdf('files/3-metodik-mahorat.pdf', '5-bo‘lim: Metodik mahorat kuni va soati')">
+      5️⃣ “Metodik mahorat kuni” va “Metodik mahorat soati” o‘quv qo‘llanma
+    </button>
+
+    <button class="back-btn" onclick="openPage('lab')">← Orqaga</button>
+  </div>
+
+  <!-- PDF MA’LUMOTLARINI KO‘RISH SAHIFASI -->
+  <div id="pdf-viewer-page" class="page">
+    <h2 id="pdf-title">PDF fayl</h2>
+
+    <div class="pdf-box">
+      <iframe id="pdf-frame" src="" class="pdf-frame"></iframe>
+    </div>
+
+    <button class="back-btn" onclick="openPage('nazariya-menu')">← Orqaga</button>
+  </div>
+
+  <!-- DETAIL -->
+  <div id="detail" class="page">
+    <div class="detail-box">
+      <h2 id="detail-title"></h2>
+      <div id="detail-text"></div>
+    </div>
+    <button class="back-btn" onclick="goBackFromDetail()">← Orqaga</button>
+  </div>
+
+  <div class="name-box">
+    <p>Uchqunova Adiba & Sattarova Maftuna</p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
